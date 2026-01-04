@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Water Can Quality Check</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #e0f2f7; /* Light blue background */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to the top */
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 50px; /* Add some padding to the top */
+  }
+  .container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 400px;
+  }
+  h1 {
+    color: #2e7d32; /* Green for the title */
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  h3 {
+    text-align: center;
+    color: #555;
+    margin-top: 0;
+    margin-bottom: 30px;
+  }
+  .form-group {
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+  }
+  input[type="date"] {
+    width: calc(100% - 22px); /* Adjust for padding and border */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+  }
+
+  .parameters-box {
+    background-color: #f0f8ff; /* Lighter blue for parameters box */
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #b3e5fc;
+    margin-top: 30px;
+  }
+  .parameters-box h2 {
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 20px;
+  }
+  .parameters-box p {
+    margin: 8px 0;
+    color: #555;
+    font-size: 16px;
+  }
+  .parameters-box strong {
+    color: #333;
+  }
+  .refresh-btn {
+    background-color: #f0f8ff; /* Green refresh button */
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .refresh-btn:hover {
+    background-color: #b3e5fc;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Water Can Quality Check</h1>
+  <h3>CAN ID: 6382-2025</h3>
+
+  <div class="form-group">
+    <label for="buyingDate">Water Can Buying Date:</label>
+    <input type="date" id="buyingDate" name="buyingDate">
+  </div>
+
+
+  <div id="parametersSection" class="parameters-box" style="display: none;">
+    <h2>Water Quality Parameters</h2>
+    <p><strong>pH Level:</strong> <span id="phLevel"></span></p>
+    <p><strong>Total Dissolved Solids (TDS):</strong> <span id="tds"></span></p>
+    <p><strong>Microbial Contamination:</strong> <span id="microbial"></span></p>
+    <p><strong>Metals Present:</strong> <span id="metals"></span></p>
+    <p><strong>Chemicals Present:</strong> <span id="chemicals"></span></p>
+    <p><strong>Expiry Date of Water Can:</strong> <span id="expiryDate"></span></p>
+    <button class="refresh-btn" onclick="refreshParameters()">Refresh</button>
+  </div>
+</div>
+
+<script>
+  const dataSet1 = {
+    phLevel: "7.2",
+    tds: "120 ppm",
+    microbial: "Absent",
+    metals: "None detected",
+    chemicals: "Safe levels",
+    expiryDate: "2026-11-20"
+  };
+
+  const dataSet2 = {
+    phLevel: "7.5",
+    tds: "135 ppm",
+    microbial: "Absent",
+    metals: "Trace iron",
+    chemicals: "Safe levels",
+    expiryDate: "2026-11-20"
+  };
+
+  let currentDataSet = dataSet1;
+
+  function updateParameters(data) {
+    document.getElementById("phLevel").textContent = data.phLevel;
+    document.getElementById("tds").textContent = data.tds;
+    document.getElementById("microbial").textContent = data.microbial;
+    document.getElementById("metals").textContent = data.metals;
+    document.getElementById("chemicals").textContent = data.chemicals;
+    document.getElementById("expiryDate").textContent = data.expiryDate;
+  }
+
+  function showParameters() {
+    const buyingDate = document.getElementById("buyingDate").value;
+
+    if (buyingDate) {
+      document.getElementById("parametersSection").style.display = "block";
+      updateParameters(currentDataSet);
+    } else {
+      alert("Please enter Buying Date.");
+    }
+  }
+
+  function refreshParameters() {
+    currentDataSet = (currentDataSet === dataSet1) ? dataSet2 : dataSet1;
+    updateParameters(currentDataSet);
+  }
+
+  // Show first dataset by default when page loads
+  window.onload = function() {
+    document.getElementById("buyingDate").value = "2025-11-20";
+    document.getElementById("parametersSection").style.display = "block";
+    updateParameters(dataSet1);
+  };
+</script>
+
+</body>
+</html>
